@@ -327,6 +327,22 @@ main{padding-top:20px}
 .vbox{width:100%;max-width:360px;text-align:center}
 .vbox video{width:100%;max-height:75dvh;border-radius:18px;background:#000;border:2px solid rgba(201,162,74,.6)}
 .vbox button{margin-top:12px;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:700;background:var(--gold);color:var(--red-dd)}
+/* ajustes */
+.sec{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin:22px 4px 8px}
+.steps{display:flex;flex-direction:column;gap:12px}
+.st{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
+.st i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.hint2{font-size:14px;color:var(--muted);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.copy{display:inline-block;border:1px solid var(--gold);background:#FFF8E8;color:var(--red);font:700 14px/1 Outfit,sans-serif;border-radius:8px;padding:5px 9px;margin:2px 0;cursor:pointer}
+.medias{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.med{display:flex;flex-direction:column;gap:6px}
+.med-t b{display:block;font-size:14px;color:var(--red)}.med-t span{font-size:12px;color:var(--muted)}
+.med video,.med img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000}
+.save{display:block;text-align:center;text-decoration:none;font-size:13px;font-weight:600;color:var(--red);border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px}
+details.adv{margin-top:18px}
+details.adv summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--muted);padding:10px 4px;list-style:none}
+details.adv summary::before{content:'＋ '}
+details.adv[open] summary::before{content:'－ '}
 @media (prefers-reduced-motion: reduce){.big::after{animation:none}}
 </style>
 </head>
@@ -370,57 +386,80 @@ main{padding-top:20px}
 <div class="sheet" id="sheetSet">
   <div class="sheet-h"><h3>Ajustes</h3><button data-close>Cerrar</button></div>
   <div class="set">
-    <div class="box"><b>Cómo funciona</b><br>1. En <b>Inicio</b> toque <b>Enviar a estos 31</b>.<br>2. El iPhone manda solo el video y el mensaje a cada cliente, con su nombre.<br>3. Vuelva a esta página: aparece el siguiente grupo.<br>4. Siga el plan: unos 113 por día, del 15 al 23 de diciembre.</div>
-    <div class="box"><b>Quién envía</b><br>Queda anotado en el registro de Google Sheets.
-      <div class="tabs" id="whoTabs" style="padding:10px 0 0"><button data-w="Jorge">Jorge</button><button data-w="Gabby">Gabby</button></div></div>
-    <div class="box"><b>Conexión con Google Sheets</b><br>Pegue aquí el enlace de la Web App. Cada envío se anota solo en la hoja "Envios".
-      <input class="search" id="sheetIn" style="margin:10px 0 0;width:100%" placeholder="https://script.google.com/macros/s/…/exec">
-      <div class="hint" id="sheetSt" style="text-align:left;margin-top:8px"></div>
-      <button class="full ghost" id="pushOld">Pasar a la hoja los envíos ya hechos en este celular</button></div>
-    <div class="box" id="tmBox"><b>Modo prueba</b><br>Encendido: en Inicio solo aparecen los números de prueba. Nada le llega a clientes.
-      <div class="switch"><span id="tmLabel"></span><button id="tmBtn"></button></div></div>
-    <div class="box"><b>Registro de enviados</b><br>Descarga un archivo con todos los clientes a los que ya se les envió, con fecha y hora. Se abre en Excel o Google Sheets.
-      <button class="full" id="csvBtn">Descargar registro</button></div>
-    <div class="box"><b>Forma de envío</b><br><b>Atajo:</b> el número queda puesto solo (usa el atajo <b>Navidad Lote</b>). <b>Compartir:</b> sin atajo, hay que pegar el número.
-      <div class="tabs" id="modeTabs" style="padding:10px 0 0"><button data-m="atajo">Atajo</button><button data-m="compartir">Compartir</button></div></div>
-    <div class="box"><b>Video en español</b><video src="Navidad.mp4" poster="Navidad_poster.jpg" controls playsinline preload="none"></video></div>
-    <div class="box"><b>Video en inglés</b><video src="Christmas.mp4" poster="Christmas_poster.jpg" controls playsinline preload="none"></video></div>
-    <div class="box"><b>Probar con otro número</b><br>Envía el video a cualquier número sin marcar a nadie.
-      <input class="search" id="testNum" style="margin:10px 0 0;width:100%" inputmode="tel" placeholder="+57 319 305 9563" value="+57 319 305 9563">
-      <div class="tabs" id="testTabs" style="padding:10px 0 0"><button data-l="es" class="on">Español</button><button data-l="en">Inglés</button></div>
-      <button class="full" id="testBtn">Enviar prueba</button></div>
-    <div class="box"><b>Prueba de envío rápido</b><br>Un número por línea. Puede poner el nombre antes del número. Usa el idioma elegido arriba y no marca a ningún cliente.
-      <textarea id="testBatch" class="search" style="margin:10px 0 0;width:100%;min-height:110px;font-size:15px">Gabby +57 319 305 9563
-Gabby +57 301 691 5294
-Jorgie +1 310 944 0587
-Iliana +1 310 415 6794
-Pao +57 300 645 1663</textarea>
-      <button class="full" id="testBatchBtn">Probar envío rápido</button></div>
-    <div class="box"><b>Atajos de Navidad (una sola vez)</b><br>Son 4 atajos iguales; solo cambia el enlace del primer paso. En la app <b>Atajos</b> del iPhone cree uno llamado <b>Navidad Lote</b> con estos pasos:<br>
-      1. <b>Obtener contenido de URL</b> con el enlace de la lista de abajo.<br>
-      2. <b>Dividir texto</b>: Entrada del atajo, separador personalizado <b>@@@</b>.<br>
-      3. <b>Repetir con cada</b> elemento:<br>
-      &nbsp;&nbsp;· <b>Dividir texto</b>: Elemento de repetición, separador <b>|||</b><br>
-      &nbsp;&nbsp;· <b>Obtener elemento</b>: Primero → variable <b>Numero</b><br>
-      &nbsp;&nbsp;· <b>Obtener elemento</b>: Último → variable <b>Mensaje</b><br>
-      &nbsp;&nbsp;· <b>Enviar mensaje</b>: Contenido de URL a Numero<br>
-      &nbsp;&nbsp;· <b>Enviar mensaje</b>: Mensaje a Numero<br>
-      &nbsp;&nbsp;· <b>Esperar</b> 3 segundos<br>
-      4. En los dos "Enviar mensaje" desactive <b>Mostrar al ejecutar</b>.<br>
-      Luego duplíquelo 3 veces y cambie el nombre y el enlace:<br>
-      <b>Navidad Lote</b> (video español)<input class="search" readonly style="margin:6px 0 10px;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Navidad-clientes/Navidad.mp4" onclick="this.select()">
-      <b>Christmas Lote</b> (video inglés)<input class="search" readonly style="margin:6px 0 10px;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Navidad-clientes/Christmas.mp4" onclick="this.select()">
-      <b>Navidad Foto</b> (imagen español, 75+)<input class="search" readonly style="margin:6px 0 10px;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Navidad-clientes/Navidad_Imagen.jpg" onclick="this.select()">
-      <b>Christmas Foto</b> (imagen inglés, 75+)<input class="search" readonly style="margin:6px 0 10px;width:100%;font-size:13px" value="https://gabinarvaezp.github.io/Navidad-clientes/Christmas_Image.jpg" onclick="this.select()">
+    <div class="sec">Así se usa</div>
+    <div class="box steps">
+      <div class="st"><i>1</i><div>En <b>Inicio</b> aparece el siguiente grupo. Toque <b>Enviar a estos 31</b>.</div></div>
+      <div class="st"><i>2</i><div>El iPhone le manda a cada cliente su video (o la imagen si tiene 75+) y su mensaje con su nombre.</div></div>
+      <div class="st"><i>3</i><div>Vuelva a la app: ya aparece el siguiente grupo. Unos <b>113 por día</b>, del 15 al 23 de diciembre.</div></div>
     </div>
-    <div class="box"><b>Volver a empezar</b><br>Borra las marcas de enviados en este teléfono.
-      <button class="full ghost" id="resetBtn">Reiniciar progreso</button></div>
+
+    <div class="sec">Preparar el iPhone · una sola vez</div>
+    <div class="box steps">
+      <div class="hint2">Se crea <b>un solo atajo</b>. Sirve para el video y la imagen, en español y en inglés. No hay que guardar nada en el celular.</div>
+      <div class="st"><i>1</i><div>Abra la app <b>Atajos</b>, toque <b>+</b> y póngale de nombre <button class="copy" data-c="Navidad Envío" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.c);this.textContent='Copiado'">Navidad Envío</button></div></div>
+      <div class="st"><i>2</i><div>Agregue <b>Dividir texto</b>. Toque "Texto" y elija <b>Entrada del atajo</b>. En separador elija <b>Personalizado</b> y escriba <button class="copy" data-c="###" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.c);this.textContent='Copiado'">###</button></div></div>
+      <div class="st"><i>3</i><div>Agregue <b>Obtener elemento de la lista</b> → <b>Primer elemento</b>. Luego <b>Obtener contenido de URL</b> (usa ese primer elemento).</div></div>
+      <div class="st"><i>4</i><div>Agregue <b>Definir variable</b> → nombre <button class="copy" data-c="Tarjeta" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.c);this.textContent='Copiado'">Tarjeta</button></div></div>
+      <div class="st"><i>5</i><div>Agregue otra vez <b>Obtener elemento de la lista</b> de "Texto dividido" → <b>Último elemento</b>. Luego <b>Dividir texto</b> con separador personalizado <button class="copy" data-c="@@@" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.c);this.textContent='Copiado'">@@@</button></div></div>
+      <div class="st"><i>6</i><div>Agregue <b>Repetir con cada elemento</b>. Adentro ponga:<br>
+        · <b>Dividir texto</b> (Elemento de repetición) con separador <button class="copy" data-c="|||" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.c);this.textContent='Copiado'">|||</button><br>
+        · <b>Obtener elemento</b> → Primer elemento → <b>Definir variable</b> <button class="copy" data-c="Numero" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.c);this.textContent='Copiado'">Numero</button><br>
+        · <b>Obtener elemento</b> (de "Texto dividido") → Último elemento → <b>Definir variable</b> <button class="copy" data-c="Mensaje" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.c);this.textContent='Copiado'">Mensaje</button><br>
+        · <b>Enviar mensaje</b>: <b>Tarjeta</b> a <b>Numero</b><br>
+        · <b>Enviar mensaje</b>: <b>Mensaje</b> a <b>Numero</b><br>
+        · <b>Esperar</b> 3 segundos</div></div>
+      <div class="st"><i>7</i><div>En los dos "Enviar mensaje" toque la flechita y apague <b>Mostrar al ejecutar</b>. Listo.</div></div>
+      <div class="hint2">Si ya tiene el atajo de Acción de Gracias, puede duplicarlo y solo cambiar el principio (pasos 2 a 4).</div>
+    </div>
+
+    <div class="sec">Probar antes de enviar</div>
+    <div class="box" id="tmBox"><b>Modo prueba</b><br>Encendido: solo aparecen los números de prueba y nada le llega a clientes.
+      <div class="switch"><span id="tmLabel"></span><button id="tmBtn"></button></div></div>
+    <div class="box"><b>Enviar una prueba</b><br>Un número por línea; puede poner el nombre antes.
+      <div class="tabs" id="testTabs" style="padding:10px 0 0"><button data-l="es" class="on">Español</button><button data-l="en">Inglés</button></div>
+      <div class="tabs" id="testMedTabs" style="padding:8px 0 0"><button data-tm="vid" class="on">Video</button><button data-tm="img">Imagen 75+</button></div>
+      <textarea id="testBatch" class="search" style="margin:10px 0 0;width:100%;min-height:110px;font-size:15px">Gabby +57 319 305 9563
+Jorgie +1 310 944 0587</textarea>
+      <button class="full" id="testBatchBtn">Enviar prueba</button></div>
+
+    <div class="sec">Lo que reciben los clientes</div>
+    <div class="box medias">
+      <div class="med"><div class="med-t"><b>Video en español</b><span>Para la mayoría de clientes</span></div>
+        <video src="Navidad.mp4" poster="Navidad_poster.jpg" controls playsinline preload="none"></video>
+        <a class="save" href="Navidad.mp4" download>Guardar en el celular</a></div><div class="med"><div class="med-t"><b>Video en inglés</b><span>Para clientes en inglés</span></div>
+        <video src="Christmas.mp4" poster="Christmas_poster.jpg" controls playsinline preload="none"></video>
+        <a class="save" href="Christmas.mp4" download>Guardar en el celular</a></div><div class="med"><div class="med-t"><b>Imagen en español</b><span>Para clientes de 75 años o más</span></div>
+        <img src="Navidad_Imagen.jpg" alt="">
+        <a class="save" href="Navidad_Imagen.jpg" download>Guardar en el celular</a></div><div class="med"><div class="med-t"><b>Imagen en inglés</b><span>Para clientes de 75 años o más</span></div>
+        <img src="Christmas_Image.jpg" alt="">
+        <a class="save" href="Christmas_Image.jpg" download>Guardar en el celular</a></div>
+    </div>
+
+    <div class="sec">Registro</div>
+    <div class="box"><b>Quién envía</b>
+      <div class="tabs" id="whoTabs" style="padding:10px 0 0"><button data-w="Jorge">Jorge</button><button data-w="Gabby">Gabby</button></div></div>
+    <div class="box"><b>Descargar registro</b><br>Archivo con todos los enviados, fecha y hora. Abre en Excel o Google Sheets.
+      <button class="full" id="csvBtn">Descargar registro</button></div>
+
+    <details class="adv"><summary>Opciones avanzadas</summary>
+      <div class="box"><b>Conexión con Google Sheets</b><br>Ya viene puesta. Solo cámbiela si Gabby se lo pide.
+        <input class="search" id="sheetIn" style="margin:10px 0 0;width:100%" placeholder="https://script.google.com/macros/s/…/exec">
+        <div class="hint" id="sheetSt" style="text-align:left;margin-top:8px"></div>
+        <button class="full ghost" id="pushOld">Pasar a la hoja los envíos hechos en este celular</button></div>
+      <div class="box"><b>Forma de envío</b><br><b>Atajo</b> (recomendado): el número se pone solo. <b>Compartir</b>: sin atajo, hay que pegar el número.
+        <div class="tabs" id="modeTabs" style="padding:10px 0 0"><button data-m="atajo">Atajo</button><button data-m="compartir">Compartir</button></div></div>
+      <div class="box"><b>Probar con un número (sin atajo)</b>
+        <input class="search" id="testNum" style="margin:10px 0 0;width:100%" inputmode="tel" value="+57 319 305 9563">
+        <button class="full ghost" id="testBtn">Enviar prueba por Compartir</button></div>
+      <div class="box"><b>Volver a empezar</b><br>Borra las marcas de enviados en este teléfono.
+        <button class="full ghost" id="resetBtn">Reiniciar progreso</button></div>
+    </details>
   </div>
 </div>
 <div class="sheet" id="sheetBatch">
   <div class="sheet-h"><h3>Envío rápido</h3><button data-close>Cerrar</button></div>
   <div class="set">
-    <div class="box">Envía el video y el mensaje a varios clientes con un toque, <b>cada uno por separado</b>. Necesita los 4 atajos de Navidad en el iPhone (ver Ajustes).
+    <div class="box">Envía el video y el mensaje a varios clientes con un toque, <b>cada uno por separado</b>. Necesita el atajo <b>Navidad Envío</b> en el iPhone (ver Ajustes).
       <div class="tabs" id="batchLang" style="padding:12px 0 0"><button data-bl="es" class="on">Español</button><button data-bl="en">Inglés</button></div>
       <div class="tabs" style="padding:8px 0 0"><button data-n="5">5</button><button data-n="10" class="on">10</button><button data-n="20">20</button></div>
     </div>
@@ -454,7 +493,9 @@ const MSG = {
 };
 const AGE_IMG = 75;   /* hogares donde todos tienen 75 o más: reciben imagen en vez de video */
 const IMG = {es:{src:'Navidad_Imagen.jpg', name:'Feliz-Navidad.jpg'}, en:{src:'Christmas_Image.jpg', name:'Merry-Christmas.jpg'}};
-function scName(L, M){ return M === 'img' ? (L === 'en' ? 'Christmas Foto' : 'Navidad Foto') : (L === 'en' ? 'Christmas Lote' : 'Navidad Lote'); }
+const BASE = 'https://gabinarvaezp.github.io/Navidad-clientes/';
+function mediaURL(L, M){ return BASE + (M === 'img' ? (L === 'en' ? 'Christmas_Image.jpg' : 'Navidad_Imagen.jpg') : (L === 'en' ? 'Christmas.mp4' : 'Navidad.mp4')); }
+function runSC(L, M, payload){ location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('Navidad Envío') + '&input=text&text=' + encodeURIComponent(mediaURL(L, M) + '###' + payload); }
 function mediaOf(p){ return p && p.media === 'img' ? 'img' : 'vid'; }
 const SEND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
 const LS = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') } catch(e){ return {} } };
@@ -795,7 +836,7 @@ function runBatch(its, L, M){
     save('nv_sent', sent); stats();
     setTimeout(() => { groupView(); toast(real.length + ' marcados como enviados', () => { real.forEach(p => delete sent[p.key]); save('nv_sent', sent); stats(); groupView(); }); }, 600);
   } else { setTimeout(() => toast('Prueba enviada a ' + its.length), 600); }
-  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(scName(L, M)) + '&input=text&text=' + encodeURIComponent(payload);
+  runSC(L, M, payload);
 }
 const selected = new Map();
 function testContacts(){
@@ -891,7 +932,7 @@ function planCard(){
 }
 
 /* envío rápido */
-let batchN = 10, batchLang = 'es', testLang = 'es';
+let batchN = 10, batchLang = 'es', testLang = 'es', testMed = 'vid';
 function batchList(){ const q = queue().filter(p => p.lang === batchLang); const M = mediaOf(q[0]); return q.filter(p => mediaOf(p) === M).slice(0, batchN); }
 function renderBatch(){
   const box = $('batchRows'); box.innerHTML = '';
@@ -902,13 +943,14 @@ function renderBatch(){
 document.querySelectorAll('#sheetBatch .tabs button[data-n]').forEach(b => b.onclick = () => { batchN = +b.dataset.n; document.querySelectorAll('#sheetBatch .tabs button[data-n]').forEach(x=>x.classList.toggle('on', x===b)); renderBatch(); });
 document.querySelectorAll('#batchLang button').forEach(b => b.onclick = () => { batchLang = b.dataset.bl; document.querySelectorAll('#batchLang button').forEach(x=>x.classList.toggle('on', x===b)); renderBatch(); });
 document.querySelectorAll('#testTabs button').forEach(b => b.onclick = () => { testLang = b.dataset.l; document.querySelectorAll('#testTabs button').forEach(x=>x.classList.toggle('on', x===b)); });
+document.querySelectorAll('#testMedTabs button').forEach(b => b.onclick = () => { testMed = b.dataset.tm; document.querySelectorAll('#testMedTabs button').forEach(x=>x.classList.toggle('on', x===b)); });
 function navOn(id){ document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on', b.id===id)); }
 $('goGroup').onclick = () => { closeSheets(); navOn('goGroup'); groupView(); };
 $('batchGo').onclick = () => {
   const items = batchList(); if (!items.length) return;
   const payload = items.map(p => e164(p.phone) + '|||' + msgFor(p)).join('@@@');
   save('nv_pending', items.map(p=>p.key));
-  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(scName(batchLang, mediaOf(items[0]))) + '&input=text&text=' + encodeURIComponent(payload);
+  runSC(batchLang, mediaOf(items[0]), payload);
 };
 function checkPending(){
   let pend = []; try { pend = JSON.parse(localStorage.getItem('nv_pending') || '[]'); } catch(e){}
@@ -927,7 +969,7 @@ $('testBatchBtn').onclick = () => {
   const tc = testContacts();
   if (!tc.length) { toast('Escribe al menos un número'); return; }
   const payload = tc.map(p => e164(p.phone) + '|||' + MSG[testLang](p.tname||'', false)).join('@@@');
-  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(testLang === 'en' ? 'Christmas Lote' : 'Navidad Lote') + '&input=text&text=' + encodeURIComponent(payload);
+  runSC(testLang, testMed, payload);
 };
 
 /* envío uno a uno con atajo (número automático) */
@@ -935,8 +977,7 @@ function mode(){ return localStorage.getItem('nv_mode') || 'atajo'; }
 let pendingOne = null;
 function viaShortcut(p, text){
   logToSheet([p], p.lang, 'real'); setTimeout(() => markSent(p), 600);
-  const name = scName(p.lang, mediaOf(p));
-  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(name) + '&input=text&text=' + encodeURIComponent(e164(p.phone) + '|||' + text);
+  runSC(p.lang, mediaOf(p), e164(p.phone) + '|||' + text);
 }
 document.addEventListener('visibilitychange', () => {
   if (true) return;
