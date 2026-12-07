@@ -347,6 +347,12 @@ details.adv[open] summary::before{content:'－ '}
 .big1box p{margin:4px 0 12px;color:var(--muted);font-size:16px}
 .btnlink{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:15px;font-weight:700;font-size:17px;background:var(--red);color:#fff}
 .btnlink.off{background:#E9DFD2;color:#8A7570;pointer-events:none}
+.mini{display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.4}
+.mini div{display:flex;gap:10px;align-items:flex-start}
+.mini i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.map div{background:#FFF8E8;border:1px solid var(--gold);border-radius:12px;padding:10px;text-align:center}
+.map b{display:block;color:var(--red);font-size:15px}.map span{font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){.big::after{animation:none}}
 </style>
 </head>
@@ -391,11 +397,20 @@ details.adv[open] summary::before{content:'－ '}
   <div class="sheet-h"><h3>Ajustes</h3><button data-close>Cerrar</button></div>
   <div class="set">
     <div class="box big1box">
-      <b>1. Agregar el atajo</b>
-      <p>Una sola vez en el iPhone.</p>
-      <a class="full btnlink" id="scLink" href="#">Agregar atajo</a>
+      <b>1. Preparar el iPhone</b>
+      <p>Una sola vez. Se usa el atajo de Acción de Gracias.</p>
+      <div class="mini">
+        <div><i>1</i>Toque <b>Guardar</b> en los 4 de abajo y guárdelos en <b>Archivos</b>.</div>
+        <div><i>2</i>En <b>Atajos</b>, mantenga presionado <b>Gracias Lote</b> → <b>Duplicar</b>. Hágalo 4 veces.</div>
+        <div><i>3</i>Póngales estos nombres y en cada uno toque el video y elija el archivo:</div>
+      </div>
+      <div class="map">
+        <div><b>Navidad Lote</b><span>Video español</span></div>
+        <div><b>Christmas Lote</b><span>Video inglés</span></div>
+        <div><b>Navidad Foto</b><span>Imagen español</span></div>
+        <div><b>Christmas Foto</b><span>Imagen inglés</span></div>
+      </div>
     </div>
-    
     <div class="box big1box"><b>2. Probar</b>
       <p>Le llega a Gabby y a Jorgie.</p>
       <div class="tabs" id="testTabs" style="padding:10px 0 0"><button data-l="es" class="on">Español</button><button data-l="en">Inglés</button></div>
@@ -443,7 +458,7 @@ Jorgie +1 310 944 0587</textarea>
 <div class="sheet" id="sheetBatch">
   <div class="sheet-h"><h3>Envío rápido</h3><button data-close>Cerrar</button></div>
   <div class="set">
-    <div class="box">Envía el video y el mensaje a varios clientes con un toque, <b>cada uno por separado</b>. Necesita el atajo <b>Navidad Envío</b> en el iPhone (ver Ajustes).
+    <div class="box">Envía el video y el mensaje a varios clientes con un toque, <b>cada uno por separado</b>. Necesita los atajos de Navidad en el iPhone (ver Ajustes).
       <div class="tabs" id="batchLang" style="padding:12px 0 0"><button data-bl="es" class="on">Español</button><button data-bl="en">Inglés</button></div>
       <div class="tabs" style="padding:8px 0 0"><button data-n="5">5</button><button data-n="10" class="on">10</button><button data-n="20">20</button></div>
     </div>
@@ -480,7 +495,8 @@ const IMG = {es:{src:'Navidad_Imagen.jpg', name:'Feliz-Navidad.jpg'}, en:{src:'C
 const BASE = 'https://gabinarvaezp.github.io/Navidad-clientes/';
 const SC_LINK = '';   /* enlace de iCloud del atajo Navidad Envío */
 function mediaURL(L, M){ return BASE + (M === 'img' ? (L === 'en' ? 'Christmas_Image.jpg' : 'Navidad_Imagen.jpg') : (L === 'en' ? 'Christmas.mp4' : 'Navidad.mp4')); }
-function runSC(L, M, payload){ location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('Navidad Envío') + '&input=text&text=' + encodeURIComponent(mediaURL(L, M) + '###' + payload); }
+function scName(L, M){ return M === 'img' ? (L === 'en' ? 'Christmas Foto' : 'Navidad Foto') : (L === 'en' ? 'Christmas Lote' : 'Navidad Lote'); }
+function runSC(L, M, payload){ location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(scName(L, M)) + '&input=text&text=' + encodeURIComponent(payload); }
 function mediaOf(p){ return p && p.media === 'img' ? 'img' : 'vid'; }
 const SEND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
 const LS = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') } catch(e){ return {} } };
@@ -982,7 +998,6 @@ paintMode();
       x.fillStyle = p.k ? '#FFF6DA' : '#F1DB9E'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }
     x.globalAlpha = 1; requestAnimationFrame(loop); })(0);
 })();
-(function(){ const a = $('scLink'); if (!a) return; if (SC_LINK) a.href = SC_LINK; else { a.classList.add('off'); a.textContent = 'Gabby le manda el enlace'; } })();
 loadVideo(); loadClients().then(()=>syncFromSheet());
 document.addEventListener('visibilitychange', () => { if (!document.hidden) syncFromSheet(); });
 </script>
