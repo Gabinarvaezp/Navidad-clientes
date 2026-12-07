@@ -405,8 +405,8 @@ details.adv[open] summary::before{content:'－ '}
         <div><i>3</i><span>Póngales estos nombres y en cada uno toque el video y elija el archivo:</span></div>
       </div>
       <div class="map">
-        <div><b>Navidad Lote</b><span>Video español</span></div>
-        <div><b>Christmas Lote</b><span>Video inglés</span></div>
+        <div><b>Navidad Video</b><span>Video español</span></div>
+        <div><b>Christmas Video</b><span>Video inglés</span></div>
         <div><b>Navidad Foto</b><span>Imagen español</span></div>
         <div><b>Christmas Foto</b><span>Imagen inglés</span></div>
       </div>
@@ -495,7 +495,7 @@ const IMG = {es:{src:'Navidad_Imagen.jpg', name:'Feliz-Navidad.jpg'}, en:{src:'C
 const BASE = 'https://gabinarvaezp.github.io/Navidad-clientes/';
 const SC_LINK = '';   /* enlace de iCloud del atajo Navidad Envío */
 function mediaURL(L, M){ return BASE + (M === 'img' ? (L === 'en' ? 'Christmas_Image.jpg' : 'Navidad_Imagen.jpg') : (L === 'en' ? 'Christmas.mp4' : 'Navidad.mp4')); }
-function scName(L, M){ return M === 'img' ? (L === 'en' ? 'Christmas Foto' : 'Navidad Foto') : (L === 'en' ? 'Christmas Lote' : 'Navidad Lote'); }
+function scName(L, M){ return M === 'img' ? (L === 'en' ? 'Christmas Foto' : 'Navidad Foto') : (L === 'en' ? 'Christmas Video' : 'Navidad Video'); }
 function runSC(L, M, payload){ location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(scName(L, M)) + '&input=text&text=' + encodeURIComponent(payload); }
 function mediaOf(p){ return p && p.media === 'img' ? 'img' : 'vid'; }
 const SEND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
