@@ -614,7 +614,7 @@ function groupMedia(){ const L = groupLang(); const f = queue().find(p=>p.lang==
 function groupList(){ const L = groupLang(), M = groupMedia(); return queue().filter(p=>p.lang===L && mediaOf(p)===M).slice(0, gSize); }
 const LOCK_TEST = false;
 function testMode(){ return localStorage.getItem('nv_testmode2') === '1'; }
-try { localStorage.setItem('nv_testmode2', '1'); } catch(e){} // siempre abre en modo prueba
+try { if (!sessionStorage.getItem('nv_abierta') && !localStorage.getItem('nv_pending')) localStorage.setItem('nv_testmode2', '1'); sessionStorage.setItem('nv_abierta', '1'); } catch(e){} // abre en modo prueba (no al volver de un envío)
 function vidCard(L){
   return `<div class="vid" id="vidCard"><div class="th"><img src="${L==='en'?'Christmas':'Navidad'}_poster.jpg" alt=""></div><div class="tx"><b>${L==='en'?'Video en inglés':'Video en español'}</b>${L==='en'?'“Hi … thank you for your trust and your kindness…”':'“Hola … gracias por su confianza y su cariño…”'}<br><span>Video + mensaje con el nombre de cada uno</span></div></div>`;
 }
