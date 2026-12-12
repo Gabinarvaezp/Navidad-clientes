@@ -412,11 +412,13 @@ details.adv[open] summary::before{content:'－ '}
       </div>
     </div>
     <div class="box big1box"><b>2. Probar</b>
-      <p>Le llega a Gabby y a Jorgie.</p>
+      <p>Le llega a Gabby, Jorgie, Iliana y Paola.</p>
       <div class="tabs" id="testTabs" style="padding:10px 0 0"><button data-l="es" class="on">Español</button><button data-l="en">Inglés</button></div>
       <div class="tabs" id="testMedTabs" style="padding:8px 0 0"><button data-tm="vid" class="on">Video</button><button data-tm="img">Imagen 75+</button></div>
       <textarea id="testBatch" class="search" style="display:none">Gabby +57 319 305 9563
-Jorgie +1 310 944 0587</textarea>
+Jorgie +1 310 944 0587
+Iliana +1 310 415 6794
+Paola +57 300 645 1663</textarea>
       <button class="full" id="testBatchBtn" style="margin-top:12px">Enviar prueba</button></div>
 
     <div class="sec">Videos e imágenes</div>
@@ -841,7 +843,7 @@ function runBatch(its, L, M){
 }
 const selected = new Map();
 function testContacts(){
-  const raw = ((localStorage.getItem('nv_testnums3') || localStorage.getItem('tg_testnums3')) || $('testBatch').value);
+  const raw = (localStorage.getItem('nv_testnums4') || $('testBatch').value);
   return raw.split(/\n+/).map(x=>x.trim()).filter(x=>digits(x).length>=10).map((x,i)=>{
     const nm = x.replace(/[+\d\s()-]+$/,'').trim();
     const num = x.slice(nm.length).trim();
@@ -964,8 +966,8 @@ $('confYes').onclick = () => {  let pend = JSON.parse(localStorage.getItem('nv_p
 $('confNo').onclick = () => { localStorage.removeItem('nv_pending'); closeSheets(); };
 
 
-try { const tn = (localStorage.getItem('nv_testnums3') || localStorage.getItem('tg_testnums3')); if (tn) $('testBatch').value = tn; } catch(e){}
-$('testBatch').addEventListener('input', () => localStorage.setItem('nv_testnums3', $('testBatch').value));
+try { const tn = localStorage.getItem('nv_testnums4'); if (tn) $('testBatch').value = tn; } catch(e){}
+$('testBatch').addEventListener('input', () => localStorage.setItem('nv_testnums4', $('testBatch').value));
 $('testBatchBtn').onclick = () => {
   const tc = testContacts();
   if (!tc.length) { toast('Escribe al menos un número'); return; }
