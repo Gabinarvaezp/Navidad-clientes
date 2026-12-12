@@ -795,8 +795,8 @@ $('testBtn').onclick = () => share({phone: $('testNum').value, key:'test', lang:
 $('resetBtn').onclick = () => { if (confirm('¿Borrar todas las marcas de enviados y saltados?')) { for (const k in sent) delete sent[k]; for (const k in skipped) delete skipped[k]; save('nv_sent', sent); save('nv_skip', skipped); stats(); next(); closeSheets(); } };
 
 /* envío por lote y selección */
-const SHEET_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbxbDYs7QhsNYLkpAGtbOG_qQO8cfRlM_9nadQnxwtfzmpDAl2FfDtzTIHFrLcvaxuNBxw/exec';
-function sheetUrl(){ const s = (localStorage.getItem('nv_sheet') || '').trim(); return (!s || s.includes('AKfycbyt8FLo') || s.includes('AKfycbye2nne')) ? SHEET_URL_DEFAULT : s; }
+const SHEET_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbwAbREI0_bzdShF-pth9VL9KG_hKXb5RmYzNeFGKOp1dIxEd3HfXQaGfXdhCKsPpV_YgQ/exec';
+function sheetUrl(){ const s = (localStorage.getItem('nv_sheet') || '').trim(); return (!s || s.includes('AKfycbyt8FLo') || s.includes('AKfycbye2nne') || s.includes('AKfycbxbDYs7')) ? SHEET_URL_DEFAULT : s; }
 let sheetOk = null; /* true solo si el Apps Script ya maneja la hoja Navidad */
 const HOJA = 'Navidad';
 function who(){ return localStorage.getItem('nv_who') || 'Jorge'; }
