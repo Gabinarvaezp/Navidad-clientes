@@ -800,18 +800,27 @@ function rows(){
   paintSel();
 }
 $('testBtn').onclick = () => share({phone: $('testNum').value, key:'test', lang: testLang}, MSG[testLang]('', false), false);
-$('resetBtn').onclick = () => { if (confirm('¿Borrar todas las marcas de enviados y saltados?')) { for (const k in sent) delete sent[k]; for (const k in skipped) delete skipped[k]; save('nv_sent', sent); save('nv_skip', skipped); stats(); next(); closeSheets(); } };
+$('resetBtn').onclick = () => { if (confirm('¿Borrar todas las marcas de enviados y saltados?')) { logAct('Reinició la app', 'Borró marcas de enviados'); for (const k in sent) delete sent[k]; for (const k in skipped) delete skipped[k]; save('nv_sent', sent); save('nv_skip', skipped); stats(); next(); closeSheets(); } };
 
 /* envío por lote y selección */
 const SHEET_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbwAbREI0_bzdShF-pth9VL9KG_hKXb5RmYzNeFGKOp1dIxEd3HfXQaGfXdhCKsPpV_YgQ/exec';
 function sheetUrl(){ const s = (localStorage.getItem('nv_sheet') || '').trim(); return (!s || s.includes('AKfycbyt8FLo') || s.includes('AKfycbye2nne') || s.includes('AKfycbxbDYs7')) ? SHEET_URL_DEFAULT : s; }
-let sheetOk = null; /* true solo si el Apps Script ya maneja la hoja Navidad */
+let sheetOk = null;
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.save'); if (a) logAct('Guardó archivo', a.getAttribute('href')); });
+setTimeout(() => { try { if (!sessionStorage.getItem('nv_log_open')) { sessionStorage.setItem('nv_log_open', '1'); logAct('Abrió la app'); } } catch(e){} }, 1200); /* true solo si el Apps Script ya maneja la hoja Navidad */
 const HOJA = 'Navidad';
 function who(){ return localStorage.getItem('nv_who') || 'Jorge'; }
 function logToSheet(its, L, mode){
   const url = sheetUrl(); if (!url || sheetOk === false) return;
   const rows = its.map(p => ({ key: p.test ? digits(p.phone) : p.key, names: p.test ? (p.tname || 'Prueba') : [...new Set(p.full)].join(' y '), phone: pretty(p.phone), lang: L==='en'?'Inglés':'Español', msg: p.test ? MSG[L](p.tname||'', false) : msgFor(p) }));
   const body = JSON.stringify({ rows, mode, device: who(), hoja: HOJA });
+  try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], {type:'text/plain'}))) return; } catch(e){}
+  fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body }).catch(()=>{});
+}
+function aparato(){ const ua = navigator.userAgent; const d = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : 'Computador'; return d + ((navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? ' (ícono)' : ' (navegador)'); }
+function logAct(evento, detalle){
+  const url = sheetUrl(); if (!url) return;
+  const body = JSON.stringify({ tipo: 'actividad', evento, detalle: detalle || '', quien: who(), aparato: aparato(), prueba: testMode() ? 'Sí' : 'No' });
   try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], {type:'text/plain'}))) return; } catch(e){}
   fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body }).catch(()=>{});
 }
@@ -840,6 +849,7 @@ function runBatch(its, L, M){
   const payload = its.map(p => e164(p.phone) + '|||' + (p.test ? MSG[L](p.tname||'', false) : msgFor(p))).join('@@@');
   const real = its.filter(p=>!p.test);
   logToSheet(its, L, real.length ? 'real' : 'prueba');
+  logAct(real.length ? 'Envió grupo' : 'Envió prueba', its.length + (its.length === 1 ? ' contacto' : ' contactos') + ' · ' + (L==='en'?'Inglés':'Español') + ' · ' + (M==='img'?'Imagen':'Video'));
   if (real.length) {
     const tk = todayKey(), pu = sheetUrl() ? 1 : 0; real.forEach(p => { sent[p.key] = {t: Date.now(), d: tk, pushed: pu}; delete skipped[p.key]; });
     save('nv_sent', sent); stats();
@@ -884,9 +894,9 @@ $('sureYes').onclick = () => { const its = sureItems; closeSheets(); runBatch(it
 $('sureNo').onclick = () => closeSheets();
 /* modo prueba */
 function paintTM(){ const on = testMode(); $('tmBtn').classList.toggle('on', on); $('tmLabel').textContent = on ? 'Encendido' : 'Apagado'; }
-function tmQuitar(){ localStorage.setItem('nv_testmode2', '0'); paintTM(); stats(); groupView(); toast('Modo prueba apagado'); }
+function tmQuitar(){ localStorage.setItem('nv_testmode2', '0'); logAct('Apagó modo prueba'); paintTM(); stats(); groupView(); toast('Modo prueba apagado'); }
 $('tmChip').onclick = tmQuitar;
-$('tmBtn').onclick = () => { localStorage.setItem('nv_testmode2', testMode() ? '0' : '1'); paintTM(); stats(); groupView(); };
+$('tmBtn').onclick = () => { localStorage.setItem('nv_testmode2', testMode() ? '0' : '1'); logAct(testMode() ? 'Prendió modo prueba' : 'Apagó modo prueba'); paintTM(); stats(); groupView(); };
 paintTM(); if (LOCK_TEST) $('tmBox').style.display = 'none';
 /* sheets + quién */
 function paintSheet(){ const el = $('sheetSt'); if (!el) return; el.innerHTML = !sheetUrl() ? 'Sin conectar todavía.' : sheetOk === false ? '<b style="color:#C43E2A">Falta actualizar el código de Apps Script para Navidad.</b> Mientras tanto los envíos solo se guardan en este aparato.' : sheetOk ? 'Conectado: cada envío se anota en la pestaña <b>Navidad</b>.' : 'Revisando conexión…'; }
