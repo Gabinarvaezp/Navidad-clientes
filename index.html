@@ -803,8 +803,8 @@ $('testBtn').onclick = () => share({phone: $('testNum').value, key:'test', lang:
 $('resetBtn').onclick = () => { if (confirm('¿Borrar todas las marcas de enviados y saltados?')) { logAct('Reinició la app', 'Borró marcas de enviados'); for (const k in sent) delete sent[k]; for (const k in skipped) delete skipped[k]; save('nv_sent', sent); save('nv_skip', skipped); stats(); next(); closeSheets(); } };
 
 /* envío por lote y selección */
-const SHEET_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbwAbREI0_bzdShF-pth9VL9KG_hKXb5RmYzNeFGKOp1dIxEd3HfXQaGfXdhCKsPpV_YgQ/exec';
-function sheetUrl(){ const s = (localStorage.getItem('nv_sheet') || '').trim(); return (!s || s.includes('AKfycbyt8FLo') || s.includes('AKfycbye2nne') || s.includes('AKfycbxbDYs7')) ? SHEET_URL_DEFAULT : s; }
+const SHEET_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbyv938LubMD0-LNXqYvPkhEaMnY90TI5o2-gV6AVU5iVTAKsD89eRW8bR08x9E2OqKPHg/exec';
+function sheetUrl(){ const s = (localStorage.getItem('nv_sheet') || '').trim(); return (!s || s.includes('AKfycbyt8FLo') || s.includes('AKfycbye2nne') || s.includes('AKfycbxbDYs7') || s.includes('AKfycbwAbREI')) ? SHEET_URL_DEFAULT : s; }
 let sheetOk = null;
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.save'); if (a) logAct('Guardó archivo', a.getAttribute('href')); });
 setTimeout(() => { try { if (!sessionStorage.getItem('nv_log_open')) { sessionStorage.setItem('nv_log_open', '1'); logAct('Abrió la app'); } } catch(e){} }, 1200); /* true solo si el Apps Script ya maneja la hoja Navidad */
