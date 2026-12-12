@@ -989,8 +989,7 @@ $('testBatch').addEventListener('input', () => localStorage.setItem('nv_testnums
 $('testBatchBtn').onclick = () => {
   const tc = testContacts();
   if (!tc.length) { toast('Escribe al menos un número'); return; }
-  const payload = tc.map(p => e164(p.phone) + '|||' + MSG[testLang](p.tname||'', false)).join('@@@');
-  runSC(testLang, testMed, payload);
+  runBatch(tc, testLang, testMed);
 };
 
 /* envío uno a uno con atajo (número automático) */
