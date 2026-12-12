@@ -220,6 +220,9 @@ header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;ba
 header>*{position:relative;z-index:1}
 .hlogo{height:36px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .tmchip{background:var(--gold);color:var(--red-dd)}
+button.tmchip{white-space:nowrap;font-size:12px;padding:6px 6px 6px 12px;border:0;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tmx{background:var(--red-dd);color:#fff;border-radius:20px;padding:3px 9px;font-size:11px;letter-spacing:.04em}
+.tmoff{width:100%;margin-top:10px;background:transparent;border:1.5px solid currentColor;opacity:.85;border-radius:14px;padding:12px;font:inherit;font-weight:700;color:inherit;cursor:pointer}
 .htitle{text-align:center;margin-top:18px}
 .kick{font-size:11.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-l);opacity:.9}
 header h1{font-family:'Playfair Display',serif;font-weight:700;font-size:44px;line-height:1;margin:10px 0 0;letter-spacing:.01em;background:linear-gradient(180deg,#FFF3CF 0%,#EBCB7C 50%,#B98A3B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
@@ -359,7 +362,7 @@ details.adv[open] summary::before{content:'－ '}
 <body>
 <header>
   <canvas id="spark"></canvas>
-  <div class="hrow"><img src="logo.png" alt="Jorge Martínez" class="hlogo"><span class="tmchip" id="tmChip">Modo prueba</span></div>
+  <div class="hrow"><img src="logo.png" alt="Jorge Martínez" class="hlogo"><button class="tmchip" id="tmChip">Modo prueba <span class="tmx">Quitar</span></button></div>
   <div class="htitle">
     <div class="kick">Campaña de fin de año · 2026</div>
     <h1>Feliz Navidad</h1>
@@ -643,6 +646,7 @@ function testView(){
     <div id="vidBox"></div>
     <div class="names" id="gnames"></div>
     <button class="big test" id="gGo"></button>
+    <button class="tmoff" id="tmOff">Salir del modo prueba</button>
   </div>`;
   const off = new Set(), box = $('gnames');
   const paintGo = () => { const n = items.length - off.size; $('gGo').textContent = n ? `Enviar prueba a ${n}` : 'Elija al menos uno'; $('gGo').disabled = !n; const f = items.find(p => !off.has(p.key)); $('vidBox').innerHTML = f ? preview(f, tl, tm) : ''; const pv = $('pvVid'); if (pv) pv.onclick = () => playVideo(tl); };
@@ -651,6 +655,7 @@ function testView(){
   items.forEach(p => { const r = document.createElement('div'); r.className = 'sel'; r.innerHTML = '<span class="ck">✓</span><span class="nm"></span><span></span>'; r.children[1].textContent = p.full[0]; r.children[2].textContent = p.phone;
     r.onclick = () => { if (off.has(p.key)) off.delete(p.key); else off.add(p.key); r.classList.toggle('sel', !off.has(p.key)); paintGo(); }; box.appendChild(r); });
   $('gGo').onclick = () => runBatch(items.filter(p => !off.has(p.key)), tl, tm);
+  $('tmOff').onclick = tmQuitar;
   paintGo();
 }
 function celebra(sk){
@@ -878,7 +883,9 @@ $('sureYes').onclick = () => { const its = sureItems; closeSheets(); runBatch(it
 $('sureNo').onclick = () => closeSheets();
 /* modo prueba */
 function paintTM(){ const on = testMode(); $('tmBtn').classList.toggle('on', on); $('tmLabel').textContent = on ? 'Encendido' : 'Apagado'; }
-$('tmBtn').onclick = () => { localStorage.setItem('nv_testmode2', testMode() ? '0' : '1'); paintTM(); groupView(); };
+function tmQuitar(){ localStorage.setItem('nv_testmode2', '0'); paintTM(); stats(); groupView(); toast('Modo prueba apagado'); }
+$('tmChip').onclick = tmQuitar;
+$('tmBtn').onclick = () => { localStorage.setItem('nv_testmode2', testMode() ? '0' : '1'); paintTM(); stats(); groupView(); };
 paintTM(); if (LOCK_TEST) $('tmBox').style.display = 'none';
 /* sheets + quién */
 function paintSheet(){ const el = $('sheetSt'); if (!el) return; el.innerHTML = !sheetUrl() ? 'Sin conectar todavía.' : sheetOk === false ? '<b style="color:#C43E2A">Falta actualizar el código de Apps Script para Navidad.</b> Mientras tanto los envíos solo se guardan en este aparato.' : sheetOk ? 'Conectado: cada envío se anota en la pestaña <b>Navidad</b>.' : 'Revisando conexión…'; }
